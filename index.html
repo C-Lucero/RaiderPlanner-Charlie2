@@ -34,6 +34,38 @@
         <div id="creditHourTally" class="credit-box">
           Hours: <span id="totalHours">0</span> <span id="creditStatusLabel">(Part-Time)</span>
         </div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raider Planner - Calendar Workspace</title>
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+  <!-- Main nav bar that's universal on every page -->
+  <header>
+    <nav class="navbar">
+      <div class="logo"><img src="images/ttulogo.png" alt="Logo" class="logo-img"> Raider Planner</div>
+      <ul class="nav-links">
+        <li><a href="templates/index.html" class="active">Calendar</a></li>
+        <li><a href="search.html">Course Search</a></li>
+        <li><a href="social.html">Class Connect</a></li>
+        <li><a href="plans.html">Plans & Export</a></li>
+        <li><a href="roadmap.html">Degree Roadmap</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main area -->
+  <main class="main-layout">
+    <!-- Sidebar area to enter crn and see hours -->
+    <aside class="sidebar">
+      <h2>Active Schedule</h2>
+      <div id="creditHourTally" class="credit-box">
+        Hours: <span id="totalHours">0</span> / 12 (Full-Time)
+      </div>
 
         <div class="quick-add">
           <input type="text" id="quickCrnInput" placeholder="Enter 5-digit CRN..." maxlength="5">

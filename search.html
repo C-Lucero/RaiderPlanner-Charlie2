@@ -1,0 +1,95 @@
+<!--Phoenix Vera-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raider Planner - Live Course Search</title>
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="../static/css/style.css?v=2">
+</head>
+<body>
+
+  <!-- Universal nav bar -->
+  <header>
+    <nav class="navbar" aria-label="Main navigation">
+      <div class="logo"><img src="../images/ttulogo.png" alt="Texas Tech University logo" class="logo-img"> Raider Planner</div>
+      <ul class="nav-links">
+        <li><a href="/">Calendar</a></li>
+        <li><a href="/search" class="active" aria-current="page">Course Search</a></li>
+        <li><a href="/social">Class Connect</a></li>
+        <li><a href="/plans">Plans & Export</a></li>
+        <li><a href="/roadmap">Degree Roadmap</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Section -->
+  <main class="container">
+    <section class="page-header">
+      <h1>Live Course Search</h1>
+      <p>Search TTU's public catalog by Term, Subject, Course Number, or CRN.</p>
+    </section>
+
+    <!-- Search box areas -->
+    <section class="search-box-card" aria-label="Course search filters">
+      <div class="search-inputs">
+        <!-- term filter dropdown (works with backend) -->
+        <label for="term-filter" class="visually-hidden">Academic Term</label>
+        <select id="term-filter" onchange="onTermChange()">
+          <option value="">Select term...</option>
+        </select>
+
+        <!--subject search list (works with backend) -->
+        <label for="dept-filter" class="visually-hidden">Subject</label>
+        <input 
+          list="dept-options" 
+          id="dept-filter" 
+          placeholder="Type subject (e.g., CS)..." 
+          onInput="onSubjectSelectInput()"
+        />
+        <datalist id="dept-options">
+        </datalist>
+
+        <!--full course search box -->
+        <label for="search-query" class="visually-hidden">Course Name, Number, or CRN</label>
+        <input 
+          type="text" 
+          id="search-query" 
+          placeholder="Search CS 1412, Data Structures, or CRN..."
+          onInput="onSearchInput()" 
+        />
+
+        <button type="button" onclick="performSearch(1)">Search Classes</button>
+      </div>
+    </section>
+
+    <!-- number of results -->
+    <div id="results-summary" class="results-summary" role="status" aria-live="polite">
+      Showing <span id="current-count" class="count-highlight">0</span> of <span id="total-count" class="count-highlight">0</span> courses
+    </div>
+
+    <!-- this is where the results get listed -->
+    <section id="results-grid" class="results-grid" aria-label="Course search results">
+      <p class="empty-grid-msg">Select a term and department above to search courses.</p>
+    </section>
+
+    <!--pagination (previous) and (next) -->
+    <div id="pagination-controls" class="pagination-controls" aria-label="Course result pages">
+      <button type="button" id="prev-page-btn" onclick=changePage(-1) disabled>&larr; Previous</button>
+      <span id="page-indicator" class="page-indicator" aria-live="polite">Page 1 of 1</span>
+      <button type="button" id="next-page-btn" onclick=changePage(1) disabled>Next &rarr;</button>
+    </div>
+  </main>
+
+  <!-- Universal footer -->
+  <footer class="footer">
+    <p>&copy; 2026 Charlie2 | Raider Planner  </p>
+  </footer>
+<script src="../static/js/search.js"></script>
+<script src="../static/js/ai-widget.js?v=2"></script>
+
+</body>
+</html>
