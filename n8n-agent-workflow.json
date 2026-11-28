@@ -1,0 +1,156 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "raider-planner",
+        "responseMode": "lastNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [
+        464,
+        144
+      ],
+      "id": "d42e704f-40e3-4ab1-962f-23d10a608534",
+      "name": "Widget Webhook",
+      "webhookId": "91413ba5-4eca-4f77-ab47-928e7519dbfd"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.body.message || $json.body.prompt }}",
+        "options": {
+          "systemMessage": "You are the Raider Planner AI Assistant for Texas Tech University (TTU) students.\n\nRULES:\n1. For ANY question regarding course availability, class times, instructors, prerequisites, CRNs, or seat counts, you MUST call the `search_live_catalog` tool. Never make up schedule details.\n2. When searching, pass the core course query (e.g., 'CS 2413', 'MATH 2450', or 'PHYS').\n3. Use the page context provided in the payload if the student asks about 'this page' or 'my active classes'.\n4. Keep responses concise, clear, and well-structured with bold highlights for CRNs and course codes."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        704,
+        144
+      ],
+      "id": "f7c7c805-a1d0-461e-8959-1d3edcca9947",
+      "name": "Raider AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        592,
+        368
+      ],
+      "id": "c49b5a97-33c8-4f47-8054-7ba3e2291f9a",
+      "name": "Google Gemini Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "JITBLtQTPsMCtdvF",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.body.user_id || $json.body.sessionId || 'default_session' }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        784,
+        368
+      ],
+      "id": "168f8af0-a4cd-4095-af19-09a90ce2b77d",
+      "name": "Window Buffer Memory"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Searches the live Texas Tech University course catalog for active sections, course numbers, titles, and availability. Use this tool whenever a user asks if a course exists or is offered at TTU. Returns JSON containing course code, title, and section details",
+        "url": "YOUR_BACKEND_URL/api/search",
+        "sendQuery": true,
+        "parametersQuery": {
+          "values": [
+            {
+              "name": "q"
+            }
+          ]
+        },
+        "placeholderDefinitions": {
+          "values": [
+            {
+              "name": "q",
+              "description": "The TTU course subject or number to search for, like CS 2413 or MATH",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "typeVersion": 1.1,
+      "position": [
+        944,
+        368
+      ],
+      "id": "8e99bd4c-6dec-4b54-af07-701a923c7da3",
+      "name": "search_live_catalog"
+    }
+  ],
+  "connections": {
+    "Widget Webhook": {
+      "main": [
+        [
+          {
+            "node": "Raider AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Raider AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Window Buffer Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Raider AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "search_live_catalog": {
+      "ai_tool": [
+        [
+          {
+            "node": "Raider AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "611f28576532068c938b2ec79482c76b398746057648e37004e364d3de015a72"
+  }
+}
