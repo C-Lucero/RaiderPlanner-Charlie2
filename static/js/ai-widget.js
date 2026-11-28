@@ -101,7 +101,7 @@ window.sendAiPrompt = async function () {
   };
 
   try {
-    const res = await fetch("https://rbtechsystems.app.n8n.cloud/webhook/raider-planner", {
+    const res = await fetch("N8NURLHERE", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
