@@ -65,3 +65,26 @@ RaiderPlanner-Charlie2/
 | Huddy | Class Connect (`social.html`) |
 | Christopher Lucero | Plans & Export (`plans.html`) |
 | Noah | Degree Roadmap (`roadmap.html`) |
+
+## Running Locally
+
+Raider Planner is currently set up to run **locally** on your machine (not deployed to a live production server).
+
+1. **Install dependencies:**
+   * pip install fastapi uvicorn requests
+2. **Start Server**
+   * uvicorn main:app --reload --port 8000
+   * **NOTE** replace main:app with the name of your file (if not main.py)
+3. **Deploy**
+   * Open new browser and type 127.0.0.1:8000 **ONLY WORKS IF YOU DO PORT 8000**
+
+* Everything runs via localstorage.
+
+### **AI AGENT SETUP**
+* Ensure the production url in /static/js/ai-widget.js is swapped with the actual production url of the agent workflow
+* If running n8n through browser then you must bypass it by downloading ngrok and typing "ngrok http 8000" in terminal
+
+### Resetting Local Demo Data
+To clear test schedules, roadmaps, or cached local state before a fresh demo:
+- Open browser DevTools (`F12`) → **Application** (or **Storage**) → **Local Storage**, then clear entries for your local host (such as `raider_schedule` and `raider_plans_manager`), or launch an incognito/private browser window.
+   

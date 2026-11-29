@@ -1,0 +1,166 @@
+<!--Noah Rust-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raider Planner - Multi-Year Degree Roadmap</title>
+  <link rel="stylesheet" href="../static/css/style.css?v=6">
+</head>
+<body>
+
+  <!-- Universal Nav Bar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo"><img src="../images/ttulogo.png" alt="Logo" class="logo-img"> Raider Planner</div>
+      <ul class="nav-links">
+        <li><a href="/">Calendar</a></li>
+        <li><a href="/search">Course Search</a></li>
+        <li><a href="/social">Class Connect</a></li>
+        <li><a href="/plans">Plans &amp; Export</a></li>
+        <li><a href="/roadmap" class="active">Degree Roadmap</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <section class="page-header header-flex">
+      <div>
+        <h1>Multi-Year Degree Roadmap</h1>
+        <p>Track graduation progress, sequence prerequisites, and plan future semesters.</p>
+      </div>
+      <div class="header-btn-group">
+        <button type="button" class="btn-secondary" onclick="syncFromActiveCalendar()">Sync Active Calendar</button>
+        <button type="button" class="btn-secondary" onclick="openAuditModal()">Import Audit / Text</button>
+        <button type="button" class="btn-primary" onclick="addSemesterBucket()">+ Add Semester</button>
+      </div>
+    </section>
+
+    <!-- Degree Progress Box -->
+    <section class="card progress-card">
+      <div class="progress-info-row">
+        <div>
+          <h2 id="degreeTitleText">B.S. Computer Science Progress</h2>
+          <div class="roadmap-meta-row">
+            <span class="muted-text">Est. Graduation: <strong id="gradTermText">Spring 2028</strong></span>
+            <span id="auditBadgePill" class="audit-mode-pill hidden"></span>
+            <button type="button" class="btn-link-sm" onclick="editDegreeMeta()">Edit Goal / Hours</button>
+          </div>
+          <div id="hoursBreakdownText" class="hours-breakdown">
+            Applying toward degree: 0 hrs · Completed: 0 hrs · Enrolled: 0 hrs · Planned: 0 hrs
+          </div>
+        </div>
+        <div class="progress-hours-right">
+          <span id="earnedHoursText">0</span>
+          <span class="muted-text">/ <span id="targetHoursText">120</span> Degree Hrs</span>
+        </div>
+      </div>
+
+      <div class="progress-bar-container">
+        <div id="degreeProgressBar" class="progress-bar-fill"></div>
+      </div>
+    </section>
+
+    <!-- Dynamic Prerequisite Chain & Audit Prereq Map -->
+    <section class="prereq-chain-card">
+      <h3>CS Core Prerequisite Chain</h3>
+      <div id="prereqFlowchart" class="flowchart"></div>
+      <p id="prereqWarningText" class="prereq-warning hidden"></p>
+
+      <div id="auditPrereqSection" class="audit-prereq-panel hidden">
+        <div class="audit-prereq-header">
+          <h4>Audit Prerequisites &amp; Requirement Links</h4>
+          <span id="auditPrereqSummary" class="muted-text"></span>
+        </div>
+        <div id="auditPrereqList" class="audit-prereq-list"></div>
+      </div>
+    </section>
+
+    <!-- Audit Snapshot & Requirements Breakdown (populated when audit data is imported) -->
+    <section id="auditSnapshotSection" class="card audit-snapshot-card hidden">
+      <div class="audit-snapshot-header">
+        <div>
+          <h3>DegreeWorks Audit Details</h3>
+          <p id="auditSnapshotSubtitle" class="muted-text"></p>
+        </div>
+        <button type="button" class="btn-xs" onclick="toggleAuditDetailsDrawer()">Toggle Details</button>
+      </div>
+      <div id="auditSnapshotBody" class="audit-snapshot-body">
+        <div id="auditMetaGrid" class="audit-meta-grid"></div>
+        <div class="audit-columns-grid">
+          <div>
+            <h4>Still Needed &amp; Open Requirements</h4>
+            <ul id="auditStillNeededList" class="audit-detail-list"></ul>
+          </div>
+          <div>
+            <h4>Over The Limit &amp; Audit Notes</h4>
+            <ul id="auditOverLimitList" class="audit-detail-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Transfer / Untagged Credits (kept separate from semester buckets) -->
+    <section id="untaggedCreditsSection" class="card untagged-credits-card hidden">
+      <div class="audit-snapshot-header">
+        <div>
+          <h3>Transfer &amp; Untagged Credits</h3>
+          <p id="untaggedCreditsSubtitle" class="muted-text"></p>
+        </div>
+        <button type="button" class="btn-xs" onclick="toggleUntaggedDrawer()">Toggle</button>
+      </div>
+      <div id="untaggedCreditsBody" class="untagged-credits-list"></div>
+    </section>
+
+    <!-- Semesters Grid -->
+    <section class="semesters-section">
+      <h2>Roadmap Semesters</h2>
+      <div id="semesterGrid" class="semester-grid"></div>
+    </section>
+  </main>
+
+  <!-- DegreeWorks Audit Import Modal -->
+  <div id="auditModal" class="modal-overlay hidden">
+    <div class="modal-card audit-modal-card">
+      <div class="modal-header">
+        <h3>Import DegreeWorks Audit Text</h3>
+        <button type="button" class="close-btn" onclick="closeAuditModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-instructions">
+          In DegreeWorks, press <strong>Ctrl + A</strong> (Select All), copy, and paste below. Detected semesters per course are matched automatically without overwriting existing buckets or duplicating courses, while <em>Still needed</em> and <em>Over The Limit</em> items are separated into audit notes.
+        </p>
+        <textarea id="auditText" rows="7" placeholder="Paste DegreeWorks audit text here..."></textarea>
+        <div class="audit-parse-bar">
+          <button type="button" class="btn-secondary" onclick="previewAuditText()">Scan Audit Text</button>
+          <div class="audit-target-controls">
+            <label for="auditFallbackSemester">Untagged Label Term:</label>
+            <input type="text" id="auditFallbackSemester" value="Untagged" placeholder="Untagged">
+          </div>
+        </div>
+
+        <div id="auditPreviewSection" class="audit-preview hidden">
+          <div class="audit-preview-header">
+            <strong id="auditPreviewCount">0 courses detected</strong>
+            <span id="auditMetaDetected" class="muted-text"></span>
+          </div>
+          <div id="auditPreviewList" class="audit-preview-list"></div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" onclick="closeAuditModal()">Cancel</button>
+        <button type="button" id="confirmAuditImportBtn" class="btn-save" onclick="confirmAuditImport()">Merge Selected</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Consistent Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 Charlie2 | Raider Planner</p>
+  </footer>
+
+  <script src="../static/js/roadmap.js?v=4"></script>
+  <script src="../static/js/ai-widget.js?v=2"></script>
+</body>
+</html>
