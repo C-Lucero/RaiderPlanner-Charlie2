@@ -5,22 +5,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Raider Planner - Schedule Manager & Export</title>
-  
+  <title>Raider Planner - Schedule Manager &amp; Export</title>
+
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="../static/css/style.css?v=2">
+  <link rel="stylesheet" href="../static/css/style.css?v=3">
 </head>
 <body>
 
   <!--Universal Nav Bar -->
   <header>
-    <nav class="navbar">
-      <div class="logo"><img src="../images/ttulogo.png" alt="Logo" class="logo-img"> Raider Planner</div>
+    <nav class="navbar" aria-label="Main navigation">
+      <div class="logo"><img src="../images/ttulogo.png" alt="Texas Tech University logo" class="logo-img"> Raider Planner</div>
       <ul class="nav-links">
         <li><a href="/">Calendar</a></li>
         <li><a href="/search">Course Search</a></li>
         <li><a href="/social">Class Connect</a></li>
-        <li><a href="/plans" class="active">Plans & Export</a></li>
+        <li><a href="/plans" class="active" aria-current="page">Plans &amp; Export</a></li>
         <li><a href="/roadmap">Degree Roadmap</a></li>
       </ul>
     </nav>
@@ -28,50 +28,50 @@
 
   <!--Main Content -->
   <main class="container">
-    <section class="page-header">
-      <h1>Schedule Plans & Transfer Tools</h1>
+    <section class="page-header" aria-label="Page introduction">
+      <h1>Schedule Plans &amp; Transfer Tools</h1>
       <p>Manage multiple schedule variations, export your calendar to external apps, or batch-import registration CRNs.</p>
     </section>
 
     <!--Saved Calendars -->
-    <section class="saved-plans-section">
+    <section class="saved-plans-section" aria-label="Saved schedule plans">
       <div class="section-divider">
         <h2>Your Saved Plans</h2>
-        <button class="btn-primary" onclick="createNewPlan()">+ Create Blank Plan</button>
+        <button type="button" class="btn-primary" onclick="createNewPlan()">+ Create Blank Plan</button>
       </div>
 
-      <div id="plansGrid" class="plans-grid">
+      <div id="plansGrid" class="plans-grid" aria-label="List of saved plans">
         <!-- functions through js -->
       </div>
     </section>
 
     <!--exporting and importing calendars -->
-    <section class="transfer-section">
+    <section class="transfer-section" aria-label="Export and import tools">
       <div class="transfer-card">
         <h3>Export Active Schedule</h3>
         <p>Export your active schedule, custom events, and exam dates for RaiderLink or external calendar apps.</p>
         <div class="btn-group">
-          <button class="btn-secondary" onclick="copyCrnList()">Copy Registration CRNs</button>
-          <button class="btn-action" onclick="exportIcsFile()">Download .ICS Calendar File</button>
+          <button type="button" class="btn-secondary" onclick="copyCrnList()">Copy Registration CRNs</button>
+          <button type="button" class="btn-action" onclick="exportIcsFile()">Download .ICS Calendar File</button>
         </div>
       </div>
 
       <div class="transfer-card">
         <h3>Batch Import CRNs</h3>
-        <p>Paste comma-separated CRNs from an advisor email or sheet to auto-fetch courses onto your active calendar.</p>
-        <textarea id="importCrnText" placeholder="e.g., 12345, 67890, 54321..."></textarea>
-        <button class="btn-primary" onclick="importCrnBatch()">Fetch & Add to Active Calendar</button>
+        <p id="importCrnHelp">Paste comma-separated CRNs from an advisor email or sheet to auto-fetch courses onto your active calendar.</p>
+        <label for="importCrnText" class="visually-hidden">Comma-separated CRNs to import</label>
+        <textarea id="importCrnText" placeholder="e.g., 12345, 67890, 54321..." aria-describedby="importCrnHelp"></textarea>
+        <button type="button" class="btn-primary" onclick="importCrnBatch()">Fetch &amp; Add to Active Calendar</button>
       </div>
     </section>
   </main>
 
   <!-- Universal footer -->
   <footer class="footer">
-    <p>&copy; 2026 Charlie2 | Raider Planner  </p>
+    <p>&copy; 2026 Charlie2 | Raider Planner</p>
   </footer>
 <script src="../static/js/plans.js?v=3"></script>
 <script src="../static/js/ai-widget.js?v=2"></script>
 
 </body>
 </html>
-
