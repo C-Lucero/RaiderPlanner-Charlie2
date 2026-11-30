@@ -29,16 +29,27 @@ Raider Planner combines many academic tools into one website. It targets common 
 
 ```
 RaiderPlanner-Charlie2/
-├── index.html
-├── search.html
-├── social.html
-├── plans.html
-├── roadmap.html
-├── images/
-│   └── ttulogo.png
-└── static/
+├── templates/
+    └── index.html
+    └── search.html
+    └── social.html
+    └── plans.html
+    └── roadmap.html
+├── static/
+    └── images/
+        └── ttu-logo.png
     └── css/
         └── style.css
+    └── js/
+        └── calendar.js
+        └── search.js
+        └── social.js
+        └── plans.js
+        └── roadmap.js
+        └── ai-widget.js
+├── main.py
+
+
 ```
 
 ## Built With
